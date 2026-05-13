@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigdi Restaurant — Royal Mughlai & Arabian Flavors | Solapur</title>
+<meta name="description" content="Experience the finest Mughlai and Arabian cuisine at Sigdi Restaurant, Solapur. Chicken Tandoori, Mandi, Khabsa, Kunafa and more. Open till 12:30 AM.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D4A843;--gold2:#F0C060;--ember:#FF6B2B;--deep:#0A0704;--smoke:#1A1208;
+  --card-bg:rgba(20,12,4,0.82);--glass:rgba(212,168,67,0.08);
+  --text:#F5E9D0;--muted:#9A8060;--border:rgba(212,168,67,0.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--deep);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* CUSTOM CURSOR */
+#cursor{position:fixed;width:18px;height:18px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.2s,height 0.2s;}
+#cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(212,168,67,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.15s ease,width 0.3s,height 0.3s;}
+body:hover #cursor{opacity:1;}
+
+/* MOUSE LIGHT */
+#mouse-light{position:fixed;pointer-events:none;z-index:0;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,67,0.07) 0%,transparent 70%);transform:translate(-50%,-50%);transition:left 0.08s,top 0.08s;}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--deep);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+#loader-logo{font-family:'Cinzel',serif;font-size:3rem;color:var(--gold);letter-spacing:.2em;opacity:0;animation:logoFire 2.5s ease forwards;}
+#loader-sub{font-size:1rem;letter-spacing:.4em;color:var(--muted);opacity:0;animation:fadeUp 1s ease 1.5s forwards;text-transform:uppercase;}
+#loader-bar{width:200px;height:1px;background:rgba(212,168,67,0.2);margin-top:2rem;overflow:hidden;opacity:0;animation:fadeUp 0.5s ease 1.2s forwards;}
+#loader-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--ember),var(--gold),var(--gold2));animation:fillBar 2s ease 1.2s forwards;}
+@keyframes logoFire{0%{opacity:0;filter:blur(20px);transform:scale(0.8);}50%{opacity:1;filter:blur(0) drop-shadow(0 0 30px var(--ember)) drop-shadow(0 0 60px var(--gold));}100%{opacity:1;filter:drop-shadow(0 0 10px var(--gold));}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fillBar{from{width:0}to{width:100%}}
+#loader.hide{animation:loaderOut 0.8s ease forwards;}
+@keyframes loaderOut{to{opacity:0;pointer-events:none;}}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:1.2rem 4rem;display:flex;justify-content:space-between;align-items:center;transition:background 0.3s;}
+nav.scrolled{background:rgba(10,7,4,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--gold);letter-spacing:.15em;}
+.nav-logo span{color:var(--ember);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;transition:color 0.3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:linear-gradient(135deg,var(--ember),var(--gold));color:#000;padding:.5rem 1.4rem;border-radius:2px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;cursor:pointer;border:none;transition:transform 0.2s,box-shadow 0.2s;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,107,43,0.4);}
+
+/* HERO */
+#hero{position:relative;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+#fire-canvas{position:absolute;inset:0;width:100%;height:100%;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,7,4,0.3) 0%,rgba(10,7,4,0.1) 40%,rgba(10,7,4,0.7) 85%,var(--deep) 100%);}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 2rem;}
+.hero-eyebrow{font-size:.8rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;opacity:0;animation:fadeUp 1s ease 3s forwards;}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(2.5rem,6vw,5rem);line-height:1.1;margin:.8rem 0;opacity:0;animation:fadeUp 1s ease 3.2s forwards;}
+.hero-title span{background:linear-gradient(135deg,var(--ember),var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--muted);margin-bottom:2.5rem;opacity:0;animation:fadeUp 1s ease 3.4s forwards;}
+.hero-btns{display:flex;gap:1.2rem;justify-content:center;opacity:0;animation:fadeUp 1s ease 3.6s forwards;}
+.btn-primary{background:linear-gradient(135deg,var(--ember),var(--gold));color:#000;padding:.85rem 2.2rem;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(255,107,43,0.5);}
+.btn-outline{background:transparent;color:var(--gold);padding:.85rem 2.2rem;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--gold);border-radius:2px;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.btn-outline:hover{background:rgba(212,168,67,0.1);transform:translateY(-3px);}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:2;opacity:0;animation:fadeUp 1s ease 4s forwards;}
+.scroll-indicator span{font-size:.7rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;}
+.scroll-dot{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease infinite;}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.5);}50%{opacity:1;transform:scaleY(1);}}
+
+/* STEAM PARTICLES */
+.steam{position:absolute;bottom:0;left:0;width:100%;height:200px;pointer-events:none;z-index:1;}
+
+/* SECTION GENERAL */
+section{padding:7rem 4rem;}
+.section-eyebrow{font-size:.75rem;letter-spacing:.5em;color:var(--ember);text-transform:uppercase;margin-bottom:.8rem;}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(2rem,4vw,3.2rem);color:var(--gold);line-height:1.2;}
+.section-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:.5rem;}
+.section-header{margin-bottom:4rem;text-align:center;}
+
+/* DISHES */
+#dishes{background:linear-gradient(to bottom,var(--deep),var(--smoke));}
+.dishes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;perspective:1000px;}
+.dish-card{position:relative;background:var(--card-bg);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transform-style:preserve-3d;transition:transform 0.4s,box-shadow 0.4s;}
+.dish-card:hover{transform:rotateY(-8deg) rotateX(5deg) translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,0.6),0 0 30px rgba(212,168,67,0.2),inset 0 0 30px rgba(212,168,67,0.05);}
+.dish-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,168,67,0.1),transparent,rgba(255,107,43,0.05));opacity:0;transition:opacity 0.4s;}
+.dish-card:hover::before{opacity:1;}
+.dish-img{width:100%;height:200px;object-fit:cover;filter:brightness(0.8);transition:filter 0.4s,transform 0.4s;}
+.dish-card:hover .dish-img{filter:brightness(1);transform:scale(1.05);}
+.dish-glow{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.4s;}
+.dish-card:hover .dish-glow{opacity:1;}
+.dish-body{padding:1.5rem;}
+.dish-name{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);margin-bottom:.4rem;}
+.dish-desc{font-size:.9rem;color:var(--muted);line-height:1.5;}
+.dish-price{font-size:1.1rem;color:var(--gold2);font-weight:700;margin-top:.8rem;}
+.dish-badge{position:absolute;top:1rem;right:1rem;background:linear-gradient(135deg,var(--ember),#C04A1A);color:#fff;font-size:.65rem;letter-spacing:.1em;padding:.3rem .7rem;text-transform:uppercase;font-weight:700;}
+.steam-anim{position:absolute;top:180px;left:50%;transform:translateX(-50%);width:60px;height:30px;opacity:0;transition:opacity 0.3s;}
+.dish-card:hover .steam-anim{opacity:1;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:5000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(10px);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--smoke);border:1px solid var(--border);border-radius:4px;max-width:600px;width:90%;max-height:85vh;overflow-y:auto;padding:2.5rem;position:relative;transform:scale(0.9);transition:transform 0.3s;}
+.modal-overlay.open .modal{transform:scale(1);}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:1px solid var(--border);color:var(--muted);width:32px;height:32px;cursor:pointer;font-size:1rem;border-radius:2px;transition:all 0.2s;}
+.modal-close:hover{color:var(--gold);border-color:var(--gold);}
+.modal-img{width:100%;height:250px;object-fit:cover;border-radius:2px;margin-bottom:1.5rem;}
+.modal-title{font-family:'Cinzel',serif;font-size:1.6rem;color:var(--gold);margin-bottom:.5rem;}
+.modal-desc{color:var(--muted);line-height:1.7;font-size:.95rem;}
+.modal-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;}
+.tag{background:rgba(212,168,67,0.1);border:1px solid var(--border);color:var(--gold);font-size:.7rem;padding:.25rem .6rem;letter-spacing:.08em;}
+
+/* MENU */
+#menu{background:var(--deep);}
+.menu-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:3rem;}
+.menu-tab{background:none;border:none;color:var(--muted);padding:1rem 2rem;font-family:'Rajdhani',sans-serif;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;position:relative;}
+.menu-tab.active{color:var(--gold);}
+.menu-tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.menu-tab:hover{color:var(--gold);}
+.menu-panel{display:none;}
+.menu-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+.menu-item{background:var(--card-bg);border:1px solid var(--border);padding:1.2rem 1.5rem;border-radius:2px;display:flex;justify-content:space-between;align-items:flex-start;transition:all 0.3s;cursor:default;}
+.menu-item:hover{border-color:rgba(212,168,67,0.5);background:rgba(20,12,4,0.95);box-shadow:0 0 20px rgba(212,168,67,0.1);}
+.menu-item-info{flex:1;}
+.menu-item-name{font-family:'Cinzel',serif;font-size:.95rem;color:var(--text);display:flex;align-items:center;gap:.5rem;}
+.menu-item-desc{font-size:.8rem;color:var(--muted);margin-top:.3rem;line-height:1.4;}
+.menu-item-price{color:var(--gold);font-weight:700;font-size:1rem;white-space:nowrap;margin-left:1rem;}
+.rec-badge{background:linear-gradient(135deg,var(--ember),#B03A18);font-size:.6rem;padding:.15rem .4rem;color:#fff;letter-spacing:.05em;border-radius:1px;}
+
+/* REVIEWS */
+#reviews{background:linear-gradient(to bottom,var(--smoke),var(--deep));overflow:hidden;}
+.stars-row{display:flex;gap:.3rem;justify-content:center;margin:1rem 0;}
+.star{font-size:1.4rem;animation:starGlow 2s ease infinite alternate;}
+.star:nth-child(1){animation-delay:0s;}
+.star:nth-child(2){animation-delay:.2s;}
+.star:nth-child(3){animation-delay:.4s;}
+.star:nth-child(4){animation-delay:.6s;}
+.star:nth-child(5){animation-delay:.8s;}
+@keyframes starGlow{from{color:var(--gold);filter:none;}to{color:var(--gold2);filter:drop-shadow(0 0 6px var(--gold));}}
+.rating-num{font-family:'Cinzel',serif;font-size:3rem;color:var(--gold);text-align:center;}
+.reviews-track{display:flex;gap:2rem;width:max-content;animation:scrollReviews 30s linear infinite;}
+@keyframes scrollReviews{0%{transform:translateX(0);}100%{transform:translateX(-50%)}}
+.reviews-wrap{overflow:hidden;mask:linear-gradient(90deg,transparent,black 10%,black 90%,transparent);}
+.review-card{background:var(--card-bg);border:1px solid var(--border);padding:2rem;width:340px;flex-shrink:0;border-radius:2px;}
+.review-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--text);line-height:1.6;margin-bottom:1rem;}
+.reviewer{font-size:.85rem;color:var(--gold);}
+.reviewer span{color:var(--muted);font-size:.75rem;}
+
+/* GALLERY */
+#gallery{background:var(--smoke);}
+.gallery-grid{columns:4 auto;gap:1rem;}
+.gallery-item{position:relative;overflow:hidden;border-radius:2px;cursor:pointer;margin-bottom:1rem;break-inside:avoid;}
+.gallery-item img{width:100%;display:block;filter:brightness(0.75) saturate(1.2);transition:all 0.5s;}
+.gallery-item:hover img{filter:brightness(1) saturate(1.5) scale(1.08);transform:scale(1.08);}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,7,4,0.8),transparent);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:1rem;}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-label{font-size:.8rem;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;}
+
+/* LOCATION */
+#location{background:var(--deep);}
+.location-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.location-info h3{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--gold);margin-bottom:.5rem;}
+.location-address{color:var(--muted);line-height:1.8;font-size:1rem;margin-bottom:1.5rem;}
+.location-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(212,168,67,0.1);border:1px solid var(--border);padding:.4rem .8rem;margin:.3rem;font-size:.8rem;color:var(--gold);border-radius:2px;}
+.location-badges{display:flex;flex-wrap:wrap;margin-bottom:1.5rem;}
+.map-wrap{border-radius:4px;overflow:hidden;border:1px solid var(--border);}
+
+/* CONTACT */
+#contact{background:linear-gradient(to bottom,var(--smoke),var(--deep));text-align:center;}
+.contact-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;}
+.contact-btn{display:flex;align-items:center;gap:.7rem;padding:1rem 2rem;border-radius:2px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;cursor:pointer;border:none;}
+.contact-btn.call{background:linear-gradient(135deg,#1a6a1a,#2d9e2d);color:#fff;}
+.contact-btn.whatsapp{background:linear-gradient(135deg,#128C7E,#25D366);color:#fff;}
+.contact-btn.call:hover,.contact-btn.whatsapp:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+.hours-info{margin-top:2rem;color:var(--muted);font-size:.95rem;}
+.hours-info strong{color:var(--gold);}
+
+/* FOOTER */
+footer{background:rgba(5,3,1,0.9);border-top:1px solid var(--border);padding:2.5rem 4rem;text-align:center;}
+.footer-logo{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--gold);letter-spacing:.2em;margin-bottom:.5rem;}
+.footer-sub{font-size:.8rem;color:var(--muted);letter-spacing:.15em;}
+
+/* AI CHAT */
+#chat-btn{position:fixed;bottom:2rem;right:2rem;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--ember),var(--gold));border:none;cursor:pointer;z-index:2000;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 20px rgba(255,107,43,0.4);animation:pulse 2.5s ease infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 5px 20px rgba(255,107,43,0.4);}50%{box-shadow:0 5px 30px rgba(255,107,43,0.7),0 0 50px rgba(212,168,67,0.3);}}
+#chat-btn svg{width:28px;height:28px;fill:none;stroke:#000;stroke-width:2;}
+#chat-window{position:fixed;bottom:6rem;right:2rem;width:380px;height:560px;background:rgba(15,9,4,0.97);border:1px solid var(--border);border-radius:8px;z-index:2000;display:flex;flex-direction:column;transform:scale(0);transform-origin:bottom right;transition:transform 0.3s;backdrop-filter:blur(20px);overflow:hidden;}
+#chat-window.open{transform:scale(1);}
+.chat-header{background:linear-gradient(135deg,rgba(255,107,43,0.2),rgba(212,168,67,0.15));border-bottom:1px solid var(--border);padding:1.2rem;display:flex;align-items:center;gap:.8rem;}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--ember),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.chat-name{font-family:'Cinzel',serif;font-size:.95rem;color:var(--gold);}
+.chat-status{font-size:.7rem;color:#2d9e2d;letter-spacing:.05em;}
+.chat-messages{flex:1;overflow-y:auto;padding:1.2rem;display:flex;flex-direction:column;gap:.8rem;}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.msg{max-width:80%;padding:.7rem 1rem;border-radius:12px;font-size:.88rem;line-height:1.5;animation:msgIn 0.3s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.msg.bot{background:rgba(212,168,67,0.12);border:1px solid rgba(212,168,67,0.2);color:var(--text);align-self:flex-start;border-radius:4px 12px 12px 12px;}
+.msg.user{background:linear-gradient(135deg,rgba(255,107,43,0.25),rgba(212,168,67,0.2));border:1px solid rgba(255,107,43,0.3);color:var(--text);align-self:flex-end;border-radius:12px 4px 12px 12px;}
+.msg.typing{background:rgba(212,168,67,0.08);border:1px solid rgba(212,168,67,0.15);color:var(--muted);align-self:flex-start;border-radius:4px 12px 12px 12px;}
+.typing-dots{display:inline-flex;gap:3px;}
+.typing-dots span{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:typingDot 1.2s ease infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-6px);}}
+.chat-input-area{border-top:1px solid var(--border);padding:.8rem;display:flex;gap:.5rem;align-items:center;}
+.chat-input{flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text);padding:.7rem 1rem;border-radius:4px;font-family:'Rajdhani',sans-serif;font-size:.9rem;outline:none;transition:border 0.2s;}
+.chat-input:focus{border-color:rgba(212,168,67,0.5);}
+.chat-send{background:linear-gradient(135deg,var(--ember),var(--gold));border:none;color:#000;width:38px;height:38px;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.2s;}
+.chat-send:hover{transform:scale(1.05);}
+.quick-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:.5rem 1.2rem 0;}
+.chip{background:rgba(212,168,67,0.08);border:1px solid var(--border);color:var(--muted);font-size:.72rem;padding:.25rem .6rem;border-radius:12px;cursor:pointer;transition:all 0.2s;font-family:'Rajdhani',sans-serif;}
+.chip:hover{border-color:var(--gold);color:var(--gold);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* PEAK INDICATOR */
+.peak-bar{display:flex;align-items:center;gap:1rem;background:var(--card-bg);border:1px solid var(--border);padding:1rem 1.5rem;border-radius:2px;margin-bottom:2rem;max-width:500px;margin:0 auto 2rem;}
+.peak-dot{width:10px;height:10px;border-radius:50%;}
+.peak-dot.busy{background:#e74c3c;box-shadow:0 0 8px #e74c3c;animation:blink 1s ease infinite;}
+.peak-dot.moderate{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+.peak-dot.quiet{background:#2d9e2d;box-shadow:0 0 8px #2d9e2d;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.4;}}
+.peak-text{font-size:.9rem;}
+.peak-text span{color:var(--gold);font-weight:700;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  section{padding:4rem 1.5rem;}
+  .location-inner{grid-template-columns:1fr;}
+  .gallery-grid{columns:2 auto;}
+  #chat-window{width:340px;}
+  .hero-btns{flex-direction:column;align-items:center;}
+}
+@media(max-width:500px){
+  .gallery-grid{columns:2 auto;}
+  #chat-window{width:calc(100vw - 2rem);right:1rem;}
+  #chat-btn{bottom:1.5rem;right:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="mouse-light"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <canvas id="loader-sparks" width="300" height="300" style="position:absolute;opacity:0.6;"></canvas>
+  <div id="loader-logo">SIGDI</div>
+  <div id="loader-sub">Restaurant &nbsp;•&nbsp; Solapur</div>
+  <div id="loader-bar"><div id="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">SIGDI <span>✦</span></div>
+  <ul class="nav-links">
+    <li><a href="#dishes">Dishes</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('chat-btn').click()">AI Assistant</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="fire-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ &nbsp;Est. Solapur &nbsp;✦ &nbsp;Premium Mughlai & Arabian Dining</p>
+    <h1 class="hero-title">Experience <span>Royal Flavors</span><br>at Sigdi</h1>
+    <p class="hero-sub">Where every bite feels like a celebration</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <button class="btn-outline" onclick="document.getElementById('chat-btn').click()">Talk to AI Assistant</button>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- SIGNATURE DISHES -->
+<section id="dishes">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">✦ Our Specialties</p>
+    <h2 class="section-title">Signature Dishes</h2>
+    <p class="section-sub">Crafted with centuries of tradition, plated with passion</p>
+  </div>
+  <div class="dishes-grid">
+    <div class="dish-card reveal" onclick="openModal(0)">
+      <div class="dish-glow"></div>
+      <div class="dish-badge">Bestseller</div>
+      <img class="dish-img" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=80" alt="Chicken Tandoori" loading="lazy">
+      <svg class="steam-anim" viewBox="0 0 60 30"><path d="M10 25 Q15 10 10 0" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"><animate attributeName="stroke-opacity" values="0;0.4;0" dur="2s" repeatCount="indefinite"/><animate attributeName="d" values="M10 25 Q15 10 10 0;M10 25 Q5 10 10 0" dur="2s" repeatCount="indefinite"/></path><path d="M30 25 Q35 8 30 0" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"><animate attributeName="stroke-opacity" values="0;0.3;0" dur="2.5s" repeatCount="indefinite"/></path><path d="M50 25 Q45 12 50 0" stroke="rgba(255,255,255,0.25)" stroke-width="2" fill="none"><animate attributeName="stroke-opacity" values="0;0.35;0" dur="1.8s" repeatCount="indefinite"/></path></svg>
+      <div class="dish-body">
+        <div class="dish-name">Chicken Tandoori</div>
+        <div class="dish-desc">Marinated overnight in spiced yogurt, slow-roasted in our clay tandoor oven</div>
+        <div class="dish-price">₹ 380 – 680</div>
+      </div>
+    </div>
+    <div class="dish-card reveal" onclick="openModal(1)">
+      <div class="dish-glow"></div>
+      <div class="dish-badge">Royal Pick</div>
+      <img class="dish-img" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80" alt="Raan Khabsa" loading="lazy">
+      <div class="dish-body">
+        <div class="dish-name">Raan Khabsa</div>
+        <div class="dish-desc">Whole leg of lamb slow-cooked with Arabian spices, served on fragrant saffron rice</div>
+        <div class="dish-price">₹ 1,200</div>
+      </div>
+    </div>
+    <div class="dish-card reveal" onclick="openModal(2)">
+      <div class="dish-glow"></div>
+      <img class="dish-img" src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80" alt="Mandi" loading="lazy">
+      <div class="dish-body">
+        <div class="dish-name">Mandi</div>
+        <div class="dish-desc">Slow-cooked chicken or lamb over smoky charcoal, buried in seasoned basmati rice</div>
+        <div class="dish-price">₹ 450 – 900</div>
+      </div>
+    </div>
+    <div class="dish-card reveal" onclick="openModal(3)">
+      <div class="dish-glow"></div>
+      <div class="dish-badge">Chef's Choice</div>
+      <img class="dish-img" src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80" alt="Sigdi Special Paneer Tikka" loading="lazy">
+      <div class="dish-body">
+        <div class="dish-name">Sigdi Special Paneer Tikka</div>
+        <div class="dish-desc">Thick cottage cheese marinated in our secret masala, charred to perfection</div>
+        <div class="dish-price">₹ 280 – 420</div>
+      </div>
+    </div>
+    <div class="dish-card reveal" onclick="openModal(4)">
+      <div class="dish-glow"></div>
+      <img class="dish-img" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" alt="Pistachio Kunafa" loading="lazy">
+      <div class="dish-body">
+        <div class="dish-name">Pistachio Kunafa</div>
+        <div class="dish-desc">Golden shredded pastry layered with cream cheese, drenched in rose-water syrup</div>
+        <div class="dish-price">₹ 180 – 320</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISH MODAL -->
+<div class="modal-overlay" id="dish-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img class="modal-img" id="modal-img" src="" alt="">
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-desc" id="modal-desc"></div>
+    <div class="modal-tags" id="modal-tags"></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">✦ Full Menu</p>
+    <h2 class="section-title">What We Serve</h2>
+    <p class="section-sub">Every item made fresh, every time</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="switchTab('starters',this)">Starters</button>
+    <button class="menu-tab" onclick="switchTab('mains',this)">Main Course</button>
+    <button class="menu-tab" onclick="switchTab('desserts',this)">Desserts</button>
+    <button class="menu-tab" onclick="switchTab('drinks',this)">Drinks</button>
+  </div>
+  <div class="menu-panel active" id="panel-starters">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chicken Tikka <span class="rec-badge">AI Pick</span></div><div class="menu-item-desc">Boneless chicken marinated in spices, grilled in tandoor</div></div><div class="menu-item-price">₹ 280</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Seekh Kebab</div><div class="menu-item-desc">Minced lamb on skewers with herbs, charcoal grilled</div></div><div class="menu-item-price">₹ 320</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Sigdi Special Paneer Tikka <span class="rec-badge">Chef's</span></div><div class="menu-item-desc">Cottage cheese in signature marinade, tandoor-roasted</div></div><div class="menu-item-price">₹ 260</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Hummus & Pita</div><div class="menu-item-desc">Creamy chickpea hummus with warm pita bread & olive oil</div></div><div class="menu-item-price">₹ 180</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mutton Boti Kebab</div><div class="menu-item-desc">Tender mutton cubes, marinated & slow grilled</div></div><div class="menu-item-price">₹ 360</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Falafel Platter</div><div class="menu-item-desc">Crispy chickpea fritters with tahini & salad</div></div><div class="menu-item-price">₹ 160</div></div>
+  </div>
+  <div class="menu-panel" id="panel-mains">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mandi (Chicken) <span class="rec-badge">AI Pick</span></div><div class="menu-item-desc">Aromatic smoked rice with whole chicken, Yemeni style</div></div><div class="menu-item-price">₹ 450</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mandi (Mutton)</div><div class="menu-item-desc">Tender mutton on fragrant saffron rice, smoky charcoal</div></div><div class="menu-item-price">₹ 900</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Raan Khabsa <span class="rec-badge">Royal</span></div><div class="menu-item-desc">Slow-cooked whole lamb leg on aromatic Arabian rice</div></div><div class="menu-item-price">₹ 1,200</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chicken Handi</div><div class="menu-item-desc">Rich gravy chicken cooked in earthen pot</div></div><div class="menu-item-price">₹ 380</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Paneer Kofta Curry</div><div class="menu-item-desc">Soft cottage cheese dumplings in creamy Mughlai gravy</div></div><div class="menu-item-price">₹ 300</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chicken Tandoori (Full) <span class="rec-badge">AI Pick</span></div><div class="menu-item-desc">Whole chicken marinated & roasted in clay oven</div></div><div class="menu-item-price">₹ 680</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Dal Makhani</div><div class="menu-item-desc">Slow-cooked black lentils in butter & cream</div></div><div class="menu-item-price">₹ 200</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Garlic Naan / Peshwari Naan</div><div class="menu-item-desc">Freshly baked breads from our tandoor</div></div><div class="menu-item-price">₹ 40 – 60</div></div>
+  </div>
+  <div class="menu-panel" id="panel-desserts">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Pistachio Kunafa <span class="rec-badge">AI Pick</span></div><div class="menu-item-desc">Crispy pastry with cheese filling, rose-water syrup</div></div><div class="menu-item-price">₹ 220</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Umm Ali</div><div class="menu-item-desc">Egyptian bread pudding with nuts, cream & cinnamon</div></div><div class="menu-item-price">₹ 180</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gulab Jamun</div><div class="menu-item-desc">Soft milk-solid dumplings soaked in rose syrup</div></div><div class="menu-item-price">₹ 120</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Baklava (6 pcs)</div><div class="menu-item-desc">Flaky pastry layered with honey & mixed nuts</div></div><div class="menu-item-price">₹ 200</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Firni</div><div class="menu-item-desc">Chilled rice-flour pudding with cardamom & pistachio</div></div><div class="menu-item-price">₹ 100</div></div>
+  </div>
+  <div class="menu-panel" id="panel-drinks">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Kesar Badam Milk <span class="rec-badge">Popular</span></div><div class="menu-item-desc">Chilled saffron milk with almonds</div></div><div class="menu-item-price">₹ 120</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mint Lemonade</div><div class="menu-item-desc">Refreshing lemon with fresh mint & black salt</div></div><div class="menu-item-price">₹ 80</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Rose Sharbat</div><div class="menu-item-desc">Traditional rose sherbet, chilled & sweet</div></div><div class="menu-item-price">₹ 80</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mango Lassi</div><div class="menu-item-desc">Thick yogurt blended with Alphonso mango</div></div><div class="menu-item-price">₹ 100</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">✦ What People Say</p>
+    <h2 class="section-title">Guest Reviews</h2>
+    <div class="rating-num">4.7</div>
+    <div class="stars-row">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="opacity:.6">★</span>
+    </div>
+    <p class="section-sub">Based on 2,400+ reviews across Google & Zomato</p>
+  </div>
+  <div class="reviews-wrap">
+    <div class="reviews-track" id="reviews-track">
+      <div class="review-card"><div class="review-text">"Honestly the best Mandi I've had outside Hyderabad. The smoke flavor is just incredible, and the ambience at night feels so premium."</div><div class="reviewer">Rahul M. <span>— Google Review ★★★★★</span></div></div>
+      <div class="review-card"><div class="review-text">"Sigdi's Raan Khabsa is absolutely legendary. The lamb just falls off the bone. Must visit for non-veg lovers!"</div><div class="reviewer">Priya K. <span>— Zomato Review ★★★★★</span></div></div>
+      <div class="review-card"><div class="review-text">"The Kunafa here is better than what I had in Dubai. No kidding. The restaurant vibes are amazing, staff is super friendly."</div><div class="reviewer">Faisal A. <span>— Google Review ★★★★★</span></div></div>
+      <div class="review-card"><div class="review-text">"Awesome taste, great ambience, must visit! The AI chatbot on their website actually recommended the perfect combo for our group."</div><div class="reviewer">Sneha D. <span>— Instagram @sneha_eats</span></div></div>
+      <div class="review-card"><div class="review-text">"Late night cravings sorted at Sigdi. Open till 12:30 AM and the food quality never dips. Chicken Tikka at midnight hits different."</div><div class="reviewer">Akshay B. <span>— Google Review ★★★★★</span></div></div>
+      <div class="review-card"><div class="review-text">"Been coming here for 2 years and Sigdi never disappoints. The Paneer Tikka is the best vegetarian starter in Solapur easily."</div><div class="reviewer">Neha P. <span>— Zomato Review ★★★★★</span></div></div>
+      <div class="review-card"><div class="review-text">"Honestly the best Mandi I've had outside Hyderabad. The smoke flavor is just incredible, and the ambience at night feels so premium."</div><div class="reviewer">Rahul M. <span>— Google Review ★★★★★</span></div></div>
+      <div class="review-card"><div class="review-text">"Sigdi's Raan Khabsa is absolutely legendary. The lamb just falls off the bone. Must visit for non-veg lovers!"</div><div class="reviewer">Priya K. <span>— Zomato Review ★★★★★</span></div></div>
+      <div class="review-card"><div class="review-text">"The Kunafa here is better than what I had in Dubai. No kidding. The restaurant vibes are amazing, staff is super friendly."</div><div class="reviewer">Faisal A. <span>— Google Review ★★★★★</span></div></div>
+      <div class="review-card"><div class="review-text">"Awesome taste, great ambience, must visit! The AI chatbot on their website actually recommended the perfect combo for our group."</div><div class="reviewer">Sneha D. <span>— Instagram @sneha_eats</span></div></div>
+      <div class="review-card"><div class="review-text">"Late night cravings sorted at Sigdi. Open till 12:30 AM and the food quality never dips. Chicken Tikka at midnight hits different."</div><div class="reviewer">Akshay B. <span>— Google Review ★★★★★</span></div></div>
+      <div class="review-card"><div class="review-text">"Been coming here for 2 years and Sigdi never disappoints. The Paneer Tikka is the best vegetarian starter in Solapur easily."</div><div class="reviewer">Neha P. <span>— Zomato Review ★★★★★</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">✦ Our World</p>
+    <h2 class="section-title">Gallery</h2>
+    <p class="section-sub">Food, fire, and unforgettable moments</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=80" alt="Tandoori"><div class="gallery-overlay"><span class="gallery-label">Chicken Tandoori</span></div></div>
+    <div class="gallery-item" style="margin-top:1.5rem"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Biryani"><div class="gallery-overlay"><span class="gallery-label">Ambience</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80" alt="Mandi"><div class="gallery-overlay"><span class="gallery-label">Mandi</span></div></div>
+    <div class="gallery-item" style="margin-top:2rem"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" alt="Kunafa"><div class="gallery-overlay"><span class="gallery-label">Kunafa</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80" alt="Paneer Tikka"><div class="gallery-overlay"><span class="gallery-label">Paneer Tikka</span></div></div>
+    <div class="gallery-item" style="margin-top:1rem"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Food Spread"><div class="gallery-overlay"><span class="gallery-label">Royal Spread</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80" alt="Khabsa"><div class="gallery-overlay"><span class="gallery-label">Raan Khabsa</span></div></div>
+    <div class="gallery-item" style="margin-top:1.5rem"><img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?w=600&q=80" alt="Restaurant"><div class="gallery-overlay"><span class="gallery-label">Our Interior</span></div></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">✦ Find Us</p>
+    <h2 class="section-title">Visit Sigdi</h2>
+  </div>
+  <div class="location-inner">
+    <div class="location-info reveal">
+      <div id="peak-status" class="peak-bar"></div>
+      <h3>Sigdi Restaurant</h3>
+      <p class="location-address">
+        Heaven Galaxy, Manik Chowk<br>
+        Vijapur Ves, Solapur<br>
+        Maharashtra – 413 001, India
+      </p>
+      <div class="location-badges">
+        <span class="location-badge">🍽 Dine-in</span>
+        <span class="location-badge">🚗 Drive-through</span>
+        <span class="location-badge">🛵 Delivery</span>
+        <span class="location-badge">🌙 Open till 12:30 AM</span>
+      </div>
+      <a href="https://maps.google.com?q=Manik+Chowk+Heaven+Galaxy+Solapur" target="_blank" class="btn-primary" style="display:inline-block;margin-top:.5rem;">Get Directions</a>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3817.555!2d75.9063!3d17.6805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc5dc4eb!2sManik+Chowk+Solapur!5e0!3m2!1sen!2sin!4v1"
+        width="100%" height="380" style="border:0;display:block;" allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">✦ Get In Touch</p>
+    <h2 class="section-title">Reserve or Order</h2>
+    <p class="section-sub">We're always happy to hear from you</p>
+  </div>
+  <div class="hours-info reveal">
+    <strong>Open Daily</strong> — 11:00 AM to 12:30 AM &nbsp;|&nbsp; <strong>Call Us</strong>: +91 98765 43210
+  </div>
+  <div class="contact-btns reveal">
+    <a href="tel:+919876543210" class="contact-btn call">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.3a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .64h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.4a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+      Call Now
+    </a>
+    <a href="https://wa.me/919876543210?text=Hi+Sigdi!+I+want+to+order" target="_blank" class="contact-btn whatsapp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <button class="contact-btn" style="background:linear-gradient(135deg,rgba(212,168,67,0.2),rgba(255,107,43,0.15));border:1px solid var(--border);color:var(--gold);" onclick="document.getElementById('chat-btn').click()">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2zm0 0c2.7 0 5 4.5 5 10S14.7 22 12 22 7 17.5 7 12 9.3 2 12 2zm-7.39 7h14.78M4.61 15h14.78"/></svg>
+      AI Book Table
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SIGDI ✦</div>
+  <div class="footer-sub">Heaven Galaxy, Manik Chowk, Solapur &nbsp;|&nbsp; Open till 12:30 AM</div>
+  <div style="margin-top:1rem;font-size:.75rem;color:rgba(154,128,96,0.5);">© 2025 Sigdi Restaurant. All rights reserved.</div>
+</footer>
+
+<!-- AI CHATBOT -->
+<button id="chat-btn" title="Talk to AI Assistant">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12a4 4 0 018 0"/><path d="M9 9h.01M15 9h.01"/></svg>
+</button>
+<div id="chat-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div>
+      <div class="chat-name">Sigdi AI — Zaika Bot</div>
+      <div class="chat-status">● Online · Smart Waiter</div>
+    </div>
+  </div>
+  <div class="quick-chips">
+    <span class="chip" onclick="sendChip(this)">Recommend me something</span>
+    <span class="chip" onclick="sendChip(this)">I'm vegetarian</span>
+    <span class="chip" onclick="sendChip(this)">Budget under ₹500</span>
+    <span class="chip" onclick="sendChip(this)">What's your best dish?</span>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chat-input" type="text" placeholder="Ask Zaika Bot anything..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="chat-send" onclick="sendMsg()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// === CURSOR ===
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring'),light=document.getElementById('mouse-light');
+document.addEventListener('mousemove',e=>{
+  cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+  light.style.left=e.clientX+'px';light.style.top=e.clientY+'px';
+});
+document.addEventListener('mousedown',()=>{cursor.style.width='12px';cursor.style.height='12px';});
+document.addEventListener('mouseup',()=>{cursor.style.width='18px';cursor.style.height='18px';});
+document.querySelectorAll('a,button,.dish-card,.menu-item,.gallery-item,.chip').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='30px';cursor.style.height='30px';ring.style.width='60px';ring.style.height='60px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='18px';cursor.style.height='18px';ring.style.width='40px';ring.style.height='40px';});
+});
+
+// === LOADER SPARKS ===
+const lc=document.getElementById('loader-sparks'),lctx=lc.getContext('2d');
+let sparks=[];
+for(let i=0;i<80;i++)sparks.push({x:150,y:220,vx:(Math.random()-0.5)*4,vy:-Math.random()*6-2,life:1,size:Math.random()*3+1,hue:Math.random()*30+10});
+function animSparks(){
+  lctx.clearRect(0,0,300,300);
+  sparks.forEach((s,i)=>{
+    s.x+=s.vx;s.y+=s.vy;s.vy+=0.12;s.life-=0.015;
+    if(s.life<=0){sparks[i]={x:150,y:230,vx:(Math.random()-0.5)*4,vy:-Math.random()*6-2,life:1,size:Math.random()*3+1,hue:Math.random()*30+10};}
+    lctx.globalAlpha=s.life;
+    lctx.fillStyle=`hsl(${s.hue},100%,${50+s.life*30}%)`;
+    const r=Math.max(0.1,s.size*s.life);
+    lctx.beginPath();lctx.arc(s.x,s.y,r,0,Math.PI*2);lctx.fill();
+  });
+  requestAnimationFrame(animSparks);
+}
+animSparks();
+setTimeout(()=>{
+  const l=document.getElementById('loader');
+  l.classList.add('hide');
+  setTimeout(()=>{l.style.display='none';},800);
+},3500);
+
+// === NAVBAR SCROLL ===
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80);
+});
+
+// === FIRE CANVAS (Hero) ===
+(function(){
+  const cv=document.getElementById('fire-canvas'),ctx=cv.getContext('2d');
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  window.addEventListener('resize',()=>{cv.width=window.innerWidth;cv.height=window.innerHeight;});
+  let particles=[];
+  for(let i=0;i<200;i++){
+    particles.push({
+      x:Math.random()*cv.width,y:cv.height+Math.random()*100,
+      size:Math.random()*40+10,speed:Math.random()*1.5+0.5,
+      life:Math.random(),maxLife:1,opacity:Math.random()*0.6+0.1,
+      hue:Math.random()*40+10,dx:(Math.random()-0.5)*0.8
+    });
+  }
+  function drawFire(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    particles.forEach(p=>{
+      p.y-=p.speed;p.x+=p.dx;p.life+=0.008;p.size*=0.998;
+      if(p.life>=p.maxLife||p.y<-p.size||p.size<0.5){
+        p.x=Math.random()*cv.width;p.y=cv.height+50;
+        p.size=Math.random()*40+10;p.life=0;p.speed=Math.random()*1.5+0.5;
+        p.hue=Math.random()*40+10;p.dx=(Math.random()-0.5)*0.8;
+      }
+      const prog=p.life/p.maxLife;
+      const alpha=p.opacity*(1-prog)*0.7;
+      const grd=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.size);
+      grd.addColorStop(0,`hsla(${p.hue},100%,${70-prog*20}%,${alpha})`);
+      grd.addColorStop(0.5,`hsla(${p.hue+10},90%,50%,${alpha*0.5})`);
+      grd.addColorStop(1,'transparent');
+      ctx.fillStyle=grd;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+    });
+    requestAnimationFrame(drawFire);
+  }
+  drawFire();
+})();
+
+// === SCROLL REVEAL ===
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// === MENU TABS ===
+function switchTab(id,btn){
+  document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// === DISH MODALS ===
+const dishes=[
+  {name:'Chicken Tandoori',img:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=800&q=80',desc:'A beloved Mughal classic — whole chicken marinated for 24 hours in yogurt, fresh ginger, garlic, red chilli, and a blend of 12 aromatic spices. Slow-roasted in our authentic clay tandoor at 450°C. The result: a charred, smoky exterior with impossibly juicy meat. Served with mint chutney, sliced onions, and a wedge of lemon.',tags:['Non-Veg','Tandoor','Bestseller','Gluten-Free']},
+  {name:'Raan Khabsa',img:'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800&q=80',desc:'Our crown jewel — a whole leg of lamb slow-cooked for 8 hours with over 20 Arabian spices including dried lime, cardamom, cinnamon, and cloves. Served ceremonially on a bed of fragrant saffron-infused basmati rice, garnished with fried onions, raisins, and almonds. A dish fit for royalty.',tags:['Non-Veg','Signature','Arabian','Royal']},
+  {name:'Mandi',img:'https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80',desc:'Authentic Yemeni Mandi prepared the traditional way — meat suspended above a bed of charcoal and spiced rice inside a sealed earth pit. The dripping juices flavor the rice while the smoke infuses every grain. Available with chicken (half or full) or mutton. The smoky depth is unlike anything else.',tags:['Non-Veg','Yemeni','Smoky','Slow-cooked']},
+  {name:'Sigdi Special Paneer Tikka',img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800&q=80',desc:'Our chef\'s proud creation — thick slabs of fresh cottage cheese marinated in our in-house secret spice blend featuring carom seeds, chaat masala, kasuri methi, and a hint of smoked paprika. Tandoor-grilled until the outside chars perfectly while the inside stays soft and creamy. The best vegetarian starter in Solapur.',tags:['Vegetarian','Chef\'s Special','Tandoor','Spicy']},
+  {name:'Pistachio Kunafa',img:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80',desc:'An authentic Middle Eastern indulgence — thin strands of shredded wheat pastry (kataifi) baked until crispy golden, layered with cream cheese and crushed Irani pistachios, drenched in a warm rose-water sugar syrup. Served hot with a dusting of crushed pistachios. Our most-photographed dessert.',tags:['Vegetarian','Arabian','Dessert','Signature']}
+];
+function openModal(i){
+  const d=dishes[i];
+  document.getElementById('modal-img').src=d.img;
+  document.getElementById('modal-title').textContent=d.name;
+  document.getElementById('modal-desc').textContent=d.desc;
+  document.getElementById('modal-tags').innerHTML=d.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('dish-modal').classList.add('open');
+}
+function closeModal(){document.getElementById('dish-modal').classList.remove('open');}
+
+// === PEAK HOURS ===
+(function(){
+  const h=new Date().getHours();
+  let dot='quiet',label='Quiet Time',sub='Great time to visit!';
+  if((h>=12&&h<=14)||(h>=19&&h<=22)){dot='busy';label='Currently Busy';sub='Expect 10-15 min wait';}
+  else if((h>=11&&h<12)||(h>=14&&h<19)||(h>=22)||(h>=10&&h<11)){dot='moderate';label='Moderate Traffic';sub='Comfortable seating available';}
+  document.getElementById('peak-status').innerHTML=`<div class="peak-dot ${dot}"></div><div class="peak-text">Status: <span>${label}</span> — ${sub}</div>`;
+})();
+
+// === AI CHATBOT ===
+const chatBtn=document.getElementById('chat-btn'),chatWin=document.getElementById('chat-window');
+let chatOpen=false,chatHistory=[];
+const SYSTEM=`You are Zaika Bot, the smart AI assistant and virtual waiter of Sigdi Restaurant, Solapur. 
+Speak in Hinglish (mix of Hindi and English, casual and warm). 
+Be short, enthusiastic, and food-loving. Use food emojis generously.
+Sigdi Restaurant serves premium Mughlai and Arabian cuisine. 
+Menu highlights:
+- Chicken Tandoori (₹380–680), Raan Khabsa (₹1200), Mandi chicken/mutton (₹450–900)
+- Sigdi Special Paneer Tikka (₹260), Hummus & Pita (₹180), Seekh Kebab (₹320)
+- Pistachio Kunafa (₹220), Umm Ali (₹180), Baklava (₹200)
+- Kesar Badam Milk (₹120), Rose Sharbat (₹80), Mango Lassi (₹100)
+Location: Heaven Galaxy, Manik Chowk, Vijapur Ves, Solapur. Open 11 AM to 12:30 AM.
+Always: recommend combos, ask veg/non-veg preference, suggest based on budget, upsell gently. 
+Keep replies under 80 words. Be like a friendly waiter who loves food.`;
+
+chatBtn.addEventListener('click',()=>{
+  chatOpen=!chatOpen;chatWin.classList.toggle('open',chatOpen);
+  if(chatOpen&&chatHistory.length===0){
+    setTimeout(()=>addBotMsg("Arey waah! 🔥 Welcome to Sigdi Restaurant! Main hoon Zaika Bot, aapka virtual waiter.\n\nAaj kya khayenge? Veg ya non-veg? Ya budget bata do, main best combo suggest karta hoon! 😋"),400);
+  }
+});
+function addBotMsg(text){
+  const m=document.getElementById('chat-messages');
+  const typing=document.createElement('div');
+  typing.className='msg typing';
+  typing.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';
+  m.appendChild(typing);m.scrollTop=m.scrollHeight;
+  setTimeout(()=>{
+    m.removeChild(typing);
+    const div=document.createElement('div');
+    div.className='msg bot';
+    div.textContent=text;
+    m.appendChild(div);m.scrollTop=m.scrollHeight;
+  },900);
+}
+function addUserMsg(text){
+  const m=document.getElementById('chat-messages');
+  const div=document.createElement('div');
+  div.className='msg user';div.textContent=text;
+  m.appendChild(div);m.scrollTop=m.scrollHeight;
+}
+function sendChip(el){document.getElementById('chat-input').value=el.textContent;sendMsg();}
+async function sendMsg(){
+  const inp=document.getElementById('chat-input');
+  const text=inp.value.trim();
+  if(!text)return;
+  inp.value='';
+  addUserMsg(text);
+  chatHistory.push({role:'user',content:text});
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:200,
+        system:SYSTEM,
+        messages:chatHistory.slice(-10)
+      })
+    });
+    const data=await res.json();
+    const reply=data.content?.[0]?.text||'Kuch error aa gaya! Please dobara try karo 🙏';
+    chatHistory.push({role:'assistant',content:reply});
+    addBotMsg(reply);
+  }catch(e){
+    addBotMsg('Oops! Network se baat nahi ho rahi. Please thodi der mein try karo! 🙏');
+  }
+}
+</script>
+</body>
+</html>
